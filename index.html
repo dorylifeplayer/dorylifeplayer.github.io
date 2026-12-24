@@ -277,7 +277,7 @@ footer{padding:28px var(--pad);font-size:.9rem;color:var(--soft)}
       </g>
       <path d="M392 390h112" stroke="#17384A" stroke-width="3" stroke-linecap="round"/>
       <g fill="#BFD8D4" stroke="#17384A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-        <path id="stem" d="M448 390V330"/>
+        <path id="stem" d="M448 390V342"/>
         <path class="leaf" data-y="372" d="M448 372q24-2 27-26q-24 0-27 26z" transform="translate(448 372) scale(0) translate(-448 -372)"/><path class="leaf" data-y="352" d="M448 352q-27-2-30-28q27 2 30 28z" transform="translate(448 352) scale(0) translate(-448 -352)"/><path class="leaf" data-y="330" d="M448 330q26-2 29-28q-26 0-29 28z" transform="translate(448 330) scale(0) translate(-448 -330)"/><path class="leaf" data-y="310" d="M448 310q-24-2-27-25q24 2 27 25z" transform="translate(448 310) scale(0) translate(-448 -310)"/>
         <path id="tip" d="M448 356q-22-2-24-24q22 2 24 24zM448 342q20-2 22-22q-20 0-22 22z"/>
       </g>
@@ -506,7 +506,7 @@ footer{padding:28px var(--pad);font-size:.9rem;color:var(--soft)}
     function draw(p){
       var pt=course.getPointAtLength(len*(.08+.92*p)),k=1-.7*p,up=70*p;
       boat.setAttribute('transform','translate('+pt.x+' '+pt.y+') scale('+k+') translate(-178 -348)');
-      stem.setAttribute('d','M448 390V'+(330-up));
+      stem.setAttribute('d','M448 390V'+(356-up-14*(1+.25*p))); /* 莖的頂端停在最上面那片葉子的葉柄 */
       stem.setAttribute('stroke-width',3+2*p);
       tip.setAttribute('transform','translate(448 '+(356-up)+') scale('+(1+.25*p)+') translate(-448 -356)');
       leaves.forEach(function(l,i){
