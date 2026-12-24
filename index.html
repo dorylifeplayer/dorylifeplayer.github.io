@@ -284,12 +284,19 @@ footer{padding:28px var(--pad);font-size:.9rem;color:var(--soft)}
         <path d="M70 384q16-9 32 0t32 0"/><path d="M224 380q16-9 32 0t32 0"/>
         <path d="M96 160q14-16 28 0q14-16 28 0"/><path d="M180 112q10-12 20 0q10-12 20 0"/>
       </g>
-      <path d="M392 390h112" stroke="#17384A" stroke-width="3" stroke-linecap="round"/>
+      <path d="M394 390h108c-2 30-22 50-54 50s-52-20-54-50z" fill="#EBDDBF"/>
+      <g fill="none" stroke="#17384A" stroke-width="2" stroke-linecap="round">
+        <path class="root" pathLength="1" stroke-dasharray="1 1" d="M448 418C446 424 450 428 447 435"/>
+        <path class="root" pathLength="1" stroke-dasharray="1 1" d="M447 419C440 422 436 421 430 428"/>
+        <path class="root" pathLength="1" stroke-dasharray="1 1" d="M449 419C456 422 460 421 466 428"/>
+      </g>
       <g fill="#BFD8D4" stroke="#17384A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
         <path id="stem" d="M448 390V342"/>
         <path class="leaf" data-y="372" d="M448 372q24-2 27-26q-24 0-27 26z" transform="translate(448 372) scale(0) translate(-448 -372)"/><path class="leaf" data-y="352" d="M448 352q-27-2-30-28q27 2 30 28z" transform="translate(448 352) scale(0) translate(-448 -352)"/><path class="leaf" data-y="330" d="M448 330q26-2 29-28q-26 0-29 28z" transform="translate(448 330) scale(0) translate(-448 -330)"/><path class="leaf" data-y="310" d="M448 310q-24-2-27-25q24 2 27 25z" transform="translate(448 310) scale(0) translate(-448 -310)"/>
+        <ellipse id="seed" cx="448" cy="412" rx="6.5" ry="9" fill="#C98B3C" stroke-width="2.5" transform="rotate(24 448 412)"/>
         <path id="tip" d="M448 356q-22-2-24-24q22 2 24 24zM448 342q20-2 22-22q-20 0-22 22z"/>
       </g>
+      <path d="M392 390h112" stroke="#17384A" stroke-width="3" stroke-linecap="round"/>
       <!-- 紙船與樹苗會隨捲動前進與長大，見頁尾程式；沒有程式時停在原位 -->
       <path id="course" d="M126 454C134 420 74 394 92 352C130 272 322 300 376 252C420 208 310 180 350 146" fill="none"/>
       <g id="boat"><g class="boat" stroke="#17384A" stroke-width="3.5" stroke-linejoin="round">
@@ -503,7 +510,7 @@ footer{padding:28px var(--pad);font-size:.9rem;color:var(--soft)}
     document.documentElement.classList.add('sail');
     var art=document.getElementById('voyage'),scene=document.querySelector('.scene'),hero=document.getElementById('hero'),
         course=document.getElementById('course'),len=course.getTotalLength(),boat=document.getElementById('boat'),
-        stem=document.getElementById('stem'),tip=document.getElementById('tip'),leaves=document.querySelectorAll('.leaf'),
+        stem=document.getElementById('stem'),tip=document.getElementById('tip'),seed=document.getElementById('seed'),roots=document.querySelectorAll('.root'),leaves=document.querySelectorAll('.leaf'),
         now=-1,goal=0,ticking=false;
     function clamp(v){return Math.max(0,Math.min(1,v))}
     function measure(){
@@ -515,11 +522,16 @@ footer{padding:28px var(--pad);font-size:.9rem;color:var(--soft)}
     function draw(p){
       var pt=course.getPointAtLength(len*(.08+.92*p)),k=1-.7*p,up=70*p;
       boat.setAttribute('transform','translate('+pt.x+' '+pt.y+') scale('+k+') translate(-178 -348)');
-      stem.setAttribute('d','M448 390V'+(356-up-14*(1+.25*p))); /* 莖的頂端停在最上面那片葉子的葉柄 */
+      /* 種子 → 生根 → 破土 → 展葉 → 長高 */
+      var top=406-137*clamp((p-.14)/.8),open=clamp((388-top)/30);
+      roots.forEach(function(q,i){q.style.strokeDashoffset=1-clamp((p-.04-i*.05)/.22);q.style.opacity=p>.04+i*.05?1:0});
+      seed.setAttribute('transform','rotate('+(24+Math.sin(p*60)*14*clamp(1-p/.2))+' 448 412)');
+      stem.setAttribute('d','M448 406V'+top);
+      stem.style.opacity=p>.14?1:0;
       stem.setAttribute('stroke-width',3+2*p);
-      tip.setAttribute('transform','translate(448 '+(356-up)+') scale('+(1+.25*p)+') translate(-448 -356)');
-      leaves.forEach(function(l,i){
-        var y=l.dataset.y,g=clamp((p-.12-i*.2)/.25);
+      tip.setAttribute('transform','translate(448 '+top+') scale('+1.25*open+') translate(-448 -342)');
+      leaves.forEach(function(l){
+        var y=l.dataset.y,g=clamp((y-14-top)/26);
         l.setAttribute('transform','translate(448 '+y+') scale('+g+') translate(-448 -'+y+')');
       });
     }
