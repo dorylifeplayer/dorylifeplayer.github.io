@@ -473,17 +473,20 @@ footer{padding:28px var(--pad);font-size:.9rem;color:var(--soft)}
     });
   });
 
-  /* 方案卡片：滑鼠停留時展開，離開卡片收合；觸控與鍵盤用點按切換 */
+  /* 方案卡片：電腦版滑鼠停留時展開、離開卡片收合；手機與平板預設展開，點按可收合 */
+  var small=window.matchMedia('(max-width:900px),(hover:none)');
   document.querySelectorAll('.fit').forEach(function(btn){
     var card=btn.closest('li'),byMouse=false;
     function show(open){btn.setAttribute('aria-expanded',open)}
-    btn.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')show(true)});
-    card.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')show(false)});
+    btn.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse'&&!small.matches)show(true)});
+    card.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse'&&!small.matches)show(false)});
     btn.addEventListener('pointerdown',function(e){byMouse=e.pointerType==='mouse'});
     btn.addEventListener('click',function(e){
-      if(byMouse&&e.detail)show(true);
+      if(byMouse&&e.detail&&!small.matches)show(true);
       else show(btn.getAttribute('aria-expanded')!=='true');
     });
+    show(small.matches);
+    if(small.addEventListener)small.addEventListener('change',function(){show(small.matches)});
   });
 
   var links=nav.querySelectorAll('a');
