@@ -131,6 +131,26 @@ h1{font-size:clamp(2.5rem,6.2vw,4.6rem);line-height:1.3;margin-bottom:24px}
 .steps p{color:#D8EEEA;font-size:.96rem}
 .gain{margin-top:64px;padding-top:28px;border-top:1px solid #4A6B7B;font-size:clamp(1.2rem,2.4vw,1.6rem);font-weight:700;line-height:1.7}
 
+/* Plans */
+#plans{background:var(--water)}
+#plans .head p{color:var(--ink)}
+.sub{font-size:1.35rem;margin-bottom:16px}
+#plans h4{font-size:1.15rem;line-height:1.5}
+.paths{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.paths>li{background:var(--paper);border-radius:8px;padding:24px}
+.paths b{color:var(--lake)}
+.paths ul{margin-top:12px;padding-left:1.2em}
+.paths ul li::marker{color:var(--lake)}
+.plan-tip{margin:18px 0 56px;font-size:.95rem}
+.plans{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.plans li{padding:24px 24px 28px}
+.plans li:first-child{padding-left:0}
+.plans li+li{border-left:1px solid var(--line)}
+.plans strong{display:block;font-size:clamp(2rem,3.6vw,2.8rem);line-height:1.4;color:var(--lake)}
+.plan-notes{margin-top:40px;max-width:44em}
+.plan-notes div{display:grid;grid-template-columns:9em 1fr;gap:4px 20px;padding:8px 0}
+.plan-notes dt{font-weight:700}
+
 /* Trust */
 .voice{display:grid;grid-template-columns:3fr 9fr;gap:24px;padding:36px 0;border-top:1px solid var(--line)}
 .voice:last-child{border-bottom:1px solid var(--line)}
@@ -158,7 +178,7 @@ footer{padding:28px var(--pad);font-size:.9rem;color:var(--soft)}
   .steps li::after{top:48px;bottom:8px;left:19px;right:auto;border-top:0;border-left:2px dashed #7FB5AE}
   .voice{grid-template-columns:1fr;gap:14px}
 }
-@media (max-width:760px){
+@media (max-width:900px){
   body{font-size:16px}
   .js .menu{display:block}
   .js nav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--paper);border-bottom:1px solid var(--line);padding:8px var(--pad) 16px}
@@ -168,6 +188,10 @@ footer{padding:28px var(--pad);font-size:.9rem;color:var(--soft)}
   html:not(.js) nav ul{flex-wrap:wrap;gap:14px}
 }
 @media (max-width:560px){
+  .plans,.paths{grid-template-columns:1fr}
+  .plans li,.plans li:first-child{padding:18px 0}
+  .plans li+li{border-left:0;border-top:1px solid var(--line)}
+  .plan-notes div{grid-template-columns:1fr}
   .services{grid-template-columns:1fr}
   .actions .btn{width:100%;text-align:center}
 }
@@ -190,6 +214,7 @@ footer{padding:28px var(--pad);font-size:.9rem;color:var(--soft)}
         <li><a href="#about">關於我</a></li>
         <li><a href="#service">服務項目</a></li>
         <li><a href="#process">諮詢流程</a></li>
+        <li><a href="#plans">方案費用</a></li>
         <li><a href="#trust">回饋心得</a></li>
         <li><a href="#contact">聯絡我</a></li>
       </ul>
@@ -306,7 +331,35 @@ footer{padding:28px var(--pad);font-size:.9rem;color:var(--soft)}
   </div>
 </section>
 
-<!-- 5. Trust -->
+<!-- 5. Plans -->
+<section id="plans" aria-labelledby="plans-title">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="plans-title">諮詢方案與費用</h2>
+      <p>每節 50 分鐘。諮詢節數視個人需求，通常 3～5 節（含初談評估）。</p>
+    </div>
+    <h3 class="sub">節數怎麼選</h3>
+    <ul class="paths">
+      <li><h4>快速聚焦</h4><b>1～2 節</b><ul><li>體驗諮詢風格</li><li>評估職缺適配性</li><li>履歷健診／模擬面試</li><li>討論較具體的問題</li></ul></li>
+      <li><h4>釐清職涯迷惘</h4><b>3～4 節</b><ul><li>探索興趣與熱情</li><li>職能優劣勢盤點</li><li>職涯／生涯價值觀定錨</li></ul></li>
+      <li><h4>陪跑計劃</h4><b>5～6 節</b><ul><li>轉職評估與決策資源</li><li>行動計劃執行與陪跑</li><li>盤點興趣、價值觀、職能</li></ul></li>
+    </ul>
+    <p class="plan-tip">以上為實務經驗的時數建議，實際狀況因人而異，可先與我討論適合的節數。</p>
+    <h3 class="sub">費用</h3>
+    <ul class="plans">
+      <li><h4>單次諮詢</h4><strong>NT$1,000</strong><p>50 分鐘／節</p></li>
+      <li><h4>一次購買 3 節</h4><strong>NT$2,700</strong><p>平均 NT$900／節</p></li>
+      <li><h4>一次購買 5 節</h4><strong>NT$4,000</strong><p>平均 NT$800／節</p></li>
+    </ul>
+    <dl class="plan-notes">
+      <div><dt>初談評估</dt><dd>包含聚焦諮詢目標、了解生涯歷程、問題深入剖析、六大性格分析。</dd></div>
+      <div><dt>第 2 次諮詢起</dt><dd>持續探索職涯主題，以達成諮詢目標。</dd></div>
+      <div><dt>牌卡輔助</dt><dd>每節搭配 1～2 種牌卡輔助晤談，諮詢方向也會根據晤談內容有所微調。</dd></div>
+    </dl>
+  </div>
+</section>
+
+<!-- 6. Trust -->
 <section id="trust" aria-labelledby="trust-title">
   <div class="wrap">
     <div class="head">
@@ -327,7 +380,7 @@ footer{padding:28px var(--pad);font-size:.9rem;color:var(--soft)}
   </div>
 </section>
 
-<!-- 6. Contact -->
+<!-- 7. Contact -->
 <section id="contact" aria-labelledby="contact-title">
   <div class="wrap contact-grid">
     <div>
