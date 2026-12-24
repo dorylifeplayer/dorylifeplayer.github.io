@@ -114,7 +114,7 @@ h1{font-size:clamp(2.5rem,6.2vw,4.6rem);line-height:1.3;margin-bottom:24px}
 /* Process */
 #process{background:var(--ink);color:#fff}
 #process .head p{color:#D8EEEA}
-.steps{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);counter-reset:s}
+.steps{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);counter-reset:s}
 .steps li{counter-increment:s;position:relative;padding:64px 28px 0 0}
 .steps li::before{content:counter(s);position:absolute;top:0;left:0;width:40px;height:40px;border-radius:50%;background:var(--sun);color:var(--ink);font-weight:700;display:grid;place-items:center;line-height:1}
 .steps li::after{content:"";position:absolute;top:20px;left:52px;right:12px;border-top:2px dashed #7FB5AE}
@@ -277,18 +277,19 @@ footer{padding:28px var(--pad);font-size:.9rem;color:var(--soft)}
   </div>
 </section>
 
-<!-- 4. Process（流程內容為草稿，請依實際做法修改） -->
+<!-- 4. Process -->
 <section id="process" aria-labelledby="process-title">
   <div class="wrap">
     <div class="head">
       <h2 id="process-title">諮詢怎麼進行</h2>
-      <p>從第一則訊息到開始行動，大致分成四步。</p>
+      <p>從填寫表單到正式諮詢，一共五個步驟。</p>
     </div>
     <ol class="steps">
-      <li><h3>聯絡預約</h3><p>透過 LINE 或 Email 告訴我你的狀況，我們確認時間與進行方式。</p></li>
-      <li><h3>諮詢前準備</h3><p>簡單整理你的經歷與想討論的問題，讓對話更聚焦。</p></li>
-      <li><h3>一對一諮詢</h3><p>透過提問與牌卡等工具，把混亂的想法排出順序，看見特質與可能性。</p></li>
-      <li><h3>展開行動</h3><p>整理出你的下一步，以及可以善用的工具與資源。</p></li>
+      <li><h3>填寫諮詢前表單</h3><p>先寫下你的狀況與想討論的問題，讓後續對話更聚焦。</p></li>
+      <li><h3>加入 LINE 通知我</h3><p>送出表單後，加入 LINE 官方帳號，傳訊息告訴我已填寫完成。</p></li>
+      <li><h3>確認節數與匯款</h3><p>一起確認適合的諮詢節數，並完成匯款。</p></li>
+      <li><h3>預約第一次諮詢</h3><p>完成匯款後，約定第一次諮詢的時間。</p></li>
+      <li><h3>開始職涯諮詢</h3><p>透過提問與牌卡等工具，把混亂的想法排出順序，整理出你的下一步。</p></li>
     </ol>
     <p class="gain">更了解自己，從迷惘的狀態，開始下一步行動。</p>
   </div>
