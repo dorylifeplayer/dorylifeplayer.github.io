@@ -136,12 +136,25 @@ h1{font-size:clamp(2.5rem,6.2vw,4.6rem);line-height:1.3;margin-bottom:24px}
 #plans .head p{color:var(--ink)}
 .sub{font-size:1.35rem;margin-bottom:16px}
 #plans h4{font-size:1.15rem;line-height:1.5}
-.paths{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.paths{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
 .paths>li{display:flex;flex-direction:column;align-items:center;text-align:center;background:#fff;border-radius:20px;padding:36px 26px 24px}
 .paths svg{width:44px;height:44px;fill:var(--lake);margin-bottom:18px}
 #plans .paths h4{font-size:1.4rem;margin-bottom:10px}
 .paths p{color:var(--soft)}
-.fit{background:var(--sun);border-radius:99px;padding:4px 20px;font-size:.95rem;margin:22px 0 16px}
+.fit{font:inherit;font-weight:700;color:var(--ink);background:var(--sun);border:0;border-radius:99px;padding:6px 20px;font-size:.95rem;margin:22px 0 16px;cursor:pointer}
+.fit::after{content:"";display:inline-block;width:.45em;height:.45em;margin-left:10px;border:solid var(--ink);border-width:0 2px 2px 0;transform:translateY(-.2em) rotate(45deg);transition:transform .35s}
+.fit[aria-expanded="true"]::after{transform:translateY(.05em) rotate(225deg)}
+html:not(.js) .fit::after{display:none}
+.reveal{align-self:stretch;display:grid;grid-template-rows:1fr}
+.reveal>div{overflow:hidden;min-height:0}
+.js .reveal{grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .45s ease,visibility 0s .45s}
+.js .reveal li{opacity:0;transform:translateX(-18px);transition:opacity .2s,transform .2s}
+.js .fit[aria-expanded="true"]+.reveal{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .45s ease}
+.js .fit[aria-expanded="true"]+.reveal li{opacity:1;transform:none;transition:opacity .4s ease,transform .4s ease}
+.js .fit[aria-expanded="true"]+.reveal li:nth-child(1){transition-delay:.12s}
+.js .fit[aria-expanded="true"]+.reveal li:nth-child(2){transition-delay:.26s}
+.js .fit[aria-expanded="true"]+.reveal li:nth-child(3){transition-delay:.4s}
+.js .fit[aria-expanded="true"]+.reveal li:nth-child(4){transition-delay:.54s}
 .paths ul{list-style:none;align-self:stretch;text-align:left;margin-bottom:24px}
 .paths ul li{position:relative;padding:5px 0 5px 1.9em}
 .paths ul li::before{content:"→";content:"→"/"";position:absolute;left:0;color:var(--lake)}
@@ -206,6 +219,7 @@ footer{padding:28px var(--pad);font-size:.9rem;color:var(--soft)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .boat{animation:none}
+  .fit::after,.js .reveal,.js .reveal li,.js .fit[aria-expanded="true"]+.reveal,.js .fit[aria-expanded="true"]+.reveal li:nth-child(n){transition:none}
 }
 </style>
 </head>
@@ -353,8 +367,8 @@ footer{padding:28px var(--pad);font-size:.9rem;color:var(--soft)}
         <svg viewBox="0 0 512 512" aria-hidden="true"><path d="M448 256A192 192 0 1 0 64 256a192 192 0 1 0 384 0zM0 256a256 256 0 1 1 512 0A256 256 0 1 1 0 256zm256 80a80 80 0 1 0 0-160 80 80 0 1 0 0 160zm0-224a144 144 0 1 1 0 288 144 144 0 1 1 0-288zM224 256a32 32 0 1 1 64 0 32 32 0 1 1 -64 0z"/></svg>
         <h4>快速聚焦</h4>
         <p>手上有具體的問題，想快點有答案。</p>
-        <b class="fit">如果你現在⋯⋯</b>
-        <ul><li>履歷投了沒回音，想請人看看</li><li>快要面試了，想先練習一次</li><li>看到一個職缺，不確定適不適合</li><li>第一次諮詢，想先聊聊看</li></ul>
+        <button type="button" class="fit" aria-expanded="false" aria-controls="fit-1">如果你現在⋯⋯</button>
+        <div class="reveal" id="fit-1"><div><ul><li>履歷投了沒回音，想請人看看</li><li>快要面試了，想先練習一次</li><li>看到一個職缺，不確定適不適合</li><li>第一次諮詢，想先聊聊看</li></ul></div></div>
         <p class="work"><b>我們會一起：</b>履歷健診／模擬面試、評估職缺適配性</p>
         <p class="len">1～2 節 / 每節 50 分鐘</p>
       </li>
@@ -362,8 +376,8 @@ footer{padding:28px var(--pad);font-size:.9rem;color:var(--soft)}
         <svg viewBox="0 0 512 512" aria-hidden="true"><path d="M256 512A256 256 0 1 0 256 0a256 256 0 1 0 0 512zm50.7-186.9L162.4 380.6c-19.4 7.5-38.5-11.6-31-31l55.5-144.3c3.3-8.5 9.9-15.1 18.4-18.4l144.3-55.5c19.4-7.5 38.5 11.6 31 31L325.1 306.7c-3.2 8.5-9.9 15.1-18.4 18.4zM288 256a32 32 0 1 0 -64 0 32 32 0 1 0 64 0z"/></svg>
         <h4>釐清職涯迷惘</h4>
         <p>覺得卡住，但說不清楚想要什麼。</p>
-        <b class="fit">如果你現在⋯⋯</b>
-        <ul><li>不知道自己喜歡什麼、想做什麼</li><li>說不出自己的強項在哪裡</li><li>總覺得現在的工作不太對</li></ul>
+        <button type="button" class="fit" aria-expanded="false" aria-controls="fit-2">如果你現在⋯⋯</button>
+        <div class="reveal" id="fit-2"><div><ul><li>不知道自己喜歡什麼、想做什麼</li><li>說不出自己的強項在哪裡</li><li>總覺得現在的工作不太對</li></ul></div></div>
         <p class="work"><b>我們會一起：</b>探索興趣與熱情、盤點職能優劣勢、釐清職涯／生涯價值觀</p>
         <p class="len">3～4 節 / 每節 50 分鐘</p>
       </li>
@@ -371,8 +385,8 @@ footer{padding:28px var(--pad);font-size:.9rem;color:var(--soft)}
         <svg viewBox="0 0 576 512" aria-hidden="true"><path d="M256 16c0-7 4.5-13.2 11.2-15.3s13.9 .4 17.9 6.1l224 320c3.4 4.9 3.8 11.3 1.1 16.6s-8.2 8.6-14.2 8.6l-224 0c-8.8 0-16-7.2-16-16l0-320zM212.1 96.5c7 1.9 11.9 8.2 11.9 15.5l0 224c0 8.8-7.2 16-16 16L80 352c-5.7 0-11-3-13.8-8s-2.9-11-.1-16l128-224c3.6-6.3 11-9.4 18-7.5zM5.7 404.3C2.8 394.1 10.5 384 21.1 384l533.8 0c10.6 0 18.3 10.1 15.4 20.3l-4 14.3C550.7 473.9 500.4 512 443 512L133 512C75.6 512 25.3 473.9 9.7 418.7l-4-14.3z"/></svg>
         <h4>陪跑計劃</h4>
         <p>想要改變，希望有人陪你一步步完成。</p>
-        <b class="fit">如果你現在⋯⋯</b>
-        <ul><li>想轉職，卻不知道從哪裡開始</li><li>該留還是該走，一直下不了決定</li><li>有想法，但一個人很難付諸行動</li></ul>
+        <button type="button" class="fit" aria-expanded="false" aria-controls="fit-3">如果你現在⋯⋯</button>
+        <div class="reveal" id="fit-3"><div><ul><li>想轉職，卻不知道從哪裡開始</li><li>該留還是該走，一直下不了決定</li><li>有想法，但一個人很難付諸行動</li></ul></div></div>
         <p class="work"><b>我們會一起：</b>盤點興趣、價值觀、職能，再做轉職評估，陪你執行行動計劃</p>
         <p class="len">5～6 節 / 每節 50 分鐘</p>
       </li>
@@ -457,6 +471,19 @@ footer{padding:28px var(--pad);font-size:.9rem;color:var(--soft)}
       items.forEach(function(li){var m=on&&li.dataset.s.split(' ').indexOf(k)>-1;li.classList.toggle('on',m);if(m)n++});
       list.classList.toggle('filtered',on);
       hint.textContent=on?'「'+btn.querySelector('b').textContent+'」建議從劃上黃線的 '+n+' 項開始。':'以下是全部 8 項服務。';
+    });
+  });
+
+  /* 方案卡片：滑鼠停留時展開，離開卡片收合；觸控與鍵盤用點按切換 */
+  document.querySelectorAll('.fit').forEach(function(btn){
+    var card=btn.closest('li'),byMouse=false;
+    function show(open){btn.setAttribute('aria-expanded',open)}
+    btn.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')show(true)});
+    card.addEventListener('pointerleave',function(e){if(e.pointerType==='mouse')show(false)});
+    btn.addEventListener('pointerdown',function(e){byMouse=e.pointerType==='mouse'});
+    btn.addEventListener('click',function(e){
+      if(byMouse&&e.detail)show(true);
+      else show(btn.getAttribute('aria-expanded')!=='true');
     });
   });
 
