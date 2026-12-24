@@ -284,7 +284,7 @@ footer{padding:28px var(--pad);font-size:.9rem;color:var(--soft)}
         <path d="M70 384q16-9 32 0t32 0"/><path d="M224 380q16-9 32 0t32 0"/>
         <path d="M96 160q14-16 28 0q14-16 28 0"/><path d="M180 112q10-12 20 0q10-12 20 0"/>
       </g>
-      <path d="M394 390h108c-2 30-22 50-54 50s-52-20-54-50z" fill="#EBDDBF"/>
+      <path d="M394 390h108c-2 30-22 50-54 50s-52-20-54-50z" fill="#D8EEEA"/>
       <g fill="none" stroke="#17384A" stroke-width="2" stroke-linecap="round">
         <path class="root" pathLength="1" stroke-dasharray="1 1" d="M448 418C446 424 450 428 447 435"/>
         <path class="root" pathLength="1" stroke-dasharray="1 1" d="M447 419C440 422 436 421 430 428"/>
@@ -510,7 +510,7 @@ footer{padding:28px var(--pad);font-size:.9rem;color:var(--soft)}
     document.documentElement.classList.add('sail');
     var art=document.getElementById('voyage'),scene=document.querySelector('.scene'),hero=document.getElementById('hero'),
         course=document.getElementById('course'),len=course.getTotalLength(),boat=document.getElementById('boat'),
-        stem=document.getElementById('stem'),tip=document.getElementById('tip'),seed=document.getElementById('seed'),roots=document.querySelectorAll('.root'),leaves=document.querySelectorAll('.leaf'),
+        stem=document.getElementById('stem'),tip=document.getElementById('tip'),roots=document.querySelectorAll('.root'),leaves=document.querySelectorAll('.leaf'),
         now=-1,goal=0,ticking=false;
     function clamp(v){return Math.max(0,Math.min(1,v))}
     function measure(){
@@ -522,12 +522,10 @@ footer{padding:28px var(--pad);font-size:.9rem;color:var(--soft)}
     function draw(p){
       var pt=course.getPointAtLength(len*(.08+.92*p)),k=1-.7*p,up=70*p;
       boat.setAttribute('transform','translate('+pt.x+' '+pt.y+') scale('+k+') translate(-178 -348)');
-      /* 種子 → 生根 → 破土 → 展葉 → 長高 */
-      var top=406-137*clamp((p-.14)/.8),open=clamp((388-top)/30);
-      roots.forEach(function(q,i){q.style.strokeDashoffset=1-clamp((p-.04-i*.05)/.22);q.style.opacity=p>.04+i*.05?1:0});
-      seed.setAttribute('transform','rotate('+(24+Math.sin(p*60)*14*clamp(1-p/.2))+' 448 412)');
+      /* 種子一開始已微微冒芽 → 紮根 → 展葉 → 長高 */
+      var top=377-108*clamp(p/.94),open=clamp((388-top)/30);
+      roots.forEach(function(q,i){q.style.strokeDashoffset=1-clamp(.4+(p-i*.04)/.35)});
       stem.setAttribute('d','M448 406V'+top);
-      stem.style.opacity=p>.14?1:0;
       stem.setAttribute('stroke-width',3+2*p);
       tip.setAttribute('transform','translate(448 '+top+') scale('+1.25*open+') translate(-448 -342)');
       leaves.forEach(function(l){
