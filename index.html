@@ -62,7 +62,9 @@ section{padding:clamp(64px,9vw,120px) var(--pad)}
 .brand{display:inline-flex;align-items:center;gap:10px}
 .brand img{border-radius:50%;background:#fff;image-rendering:pixelated}
 .brand img{border:1px solid var(--line);padding:4px}
-.avatar{display:block;width:min(260px,72%);height:auto;border:3px solid var(--lake);border-radius:20px;margin-bottom:28px}
+.profile{display:flex;align-items:flex-end;gap:clamp(16px,2.4vw,28px);margin-bottom:28px}
+.avatar{display:block;width:min(260px,60%);height:auto;border:3px solid var(--lake);border-radius:20px}
+.profile-name{margin:0 0 6px;font-size:clamp(1.35rem,2.4vw,1.9rem);font-weight:700;line-height:1.4;color:var(--ink)}
 
 /* Hero */
 #hero{padding-top:clamp(40px,6vw,80px);padding-bottom:0}
@@ -316,7 +318,10 @@ footer{padding:28px var(--pad);font-size:.9rem;color:var(--soft)}
 <section id="about" aria-labelledby="about-title">
   <div class="wrap about-grid">
     <div>
-      <img class="avatar" src="dory.jpg" width="720" height="900" alt="黃莉琪 Dory 的半身照，面帶微笑">
+      <div class="profile">
+        <img class="avatar" src="dory.jpg" width="720" height="900" alt="黃莉琪 Dory 的半身照，面帶微笑">
+        <p class="profile-name"><span class="nb">黃莉琪</span> <span class="nb">Dory</span></p>
+      </div>
       <h2 id="about-title">我也轉過很多彎</h2>
       <p>多年跨領域轉職歷練，我從台前走到幕後，一步步留下真正適合自己的選擇。過去曾歷經職場身心失衡，在裸辭停下腳步後，重新梳理出屬於自己的熱情與價值。</p>
       <p>現為職游 CNC 職涯導航諮詢師，同時於 104 Giver 平台服務，透過內在渴望的梳理與引導，協助求職者找到個人亮點與定位。我想把轉彎的經驗化為陪伴，和你一起看見每段經歷的價值，期待相見！</p>
